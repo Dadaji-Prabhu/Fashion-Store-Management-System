@@ -1,0 +1,68 @@
+{% extends 'catalogdemo/base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+
+<div style="max-width:800px; margin:30px auto; padding:20px; background:white; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.15);">
+
+    <h1>{{ product.name }}</h1>
+
+    {% if product.image %}
+        <img src="{{ product.image.url }}" width="250" style="border-radius:10px;">
+    {% endif %}
+
+    <p><b>Price:</b> ₹{{ product.price }}</p>
+    <p>{{ product.description }}</p>
+
+    <p>
+        <b>Average Rating:</b>
+        {% if avg_rating %}
+            ⭐ {{ avg_rating|floatformat:1 }}/5
+        {% else %}
+            No ratings yet
+        {% endif %}
+    </p>
+
+    <hr>
+
+    <h2>Rate this product</h2>
+
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'add_rating' product.id %}">
+            {% csrf_token %}
+            <p><b>Select Rating:</b></p>
+            {{ form.rating }}
+
+<br><br>
+
+<p><b>Write Review (optional):</b></p>
+{{ form.review }}
+
+            <button type="submit">Submit Rating</button>
+        </form>
+    {% else %}
+        <p>
+            <a href="{% url 'login' %}?next=/product/{{ product.id }}/">
+                Login
+            </a> to rate this product.
+        </p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Reviews</h2>
+
+    {% for r in reviews %}
+        <div style="padding:10px; margin-bottom:10px; background:#f7f7f7; border-radius:8px;">
+            <p><b>{{ r.user.username }}</b> - ⭐ {{ r.rating }}/5</p>
+            <p>{{ r.review }}</p>
+            <small>{{ r.created_at }}</small>
+        </div>
+    {% empty %}
+        <p>No reviews yet.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

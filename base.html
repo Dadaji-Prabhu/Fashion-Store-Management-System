@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Fashion Store{% endblock %}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: #222;
+            padding: 15px 0;
+        }
+
+        .nav-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-center a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-center a:hover {
+            color: #f4c430;
+        }
+
+        .nav-center form {
+            margin: 0;
+        }
+
+        .nav-center button {
+            background-color: #f4c430;
+            border: none;
+            padding: 6px 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .nav-center button:hover {
+            background-color: #e0b020;
+        }
+
+        /* Page content */
+        .content {
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="nav-center">
+
+        <!-- HOME -->
+        <a href="/">HOME</a>
+
+        <!-- MALE / FEMALE (only if categories exist) -->
+        {% if categories %}
+            {% for category in categories %}
+                {% if category.name == "Male" or category.name == "Female" %}
+                    <a href="{% url 'subcategory_list' category.id %}">
+                        {{ category.name|upper }}
+                    </a>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        <!-- CART -->
+        <a href="{% url 'cart_detail' %}">CART</a>
+
+        <!-- LOGIN / LOGOUT -->
+        {% if user.is_authenticated %}
+    <span style="color:white; font-weight:bold;">
+        👤 {{ user.username }}
+    </span>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}">LOGIN</a>
+{% endif %}
+
+    </div>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

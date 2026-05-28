@@ -1,0 +1,27 @@
+{% extends 'catalogdemo/base.html' %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+
+<h1 style="text-align:center;">
+    {{ category.name }} Categories
+</h1>
+
+<ul style="list-style:none; display:flex; justify-content:center; flex-wrap:wrap; padding:0;">
+    {% for sub in subcategories %}
+        <li style="margin:20px; text-align:center;">
+            <a href="{% url 'product_list' sub.id %}">
+                {% if sub.image %}
+                    <img src="{{ sub.image.url }}" width="300" style="border-radius:8px;">
+                {% endif %}
+                <br><br>
+                {{ sub.name }}
+            </a>
+        </li>
+    {% empty %}
+        <p>No subcategories available.</p>
+    {% endfor %}
+</ul>
+
+{% endblock %}

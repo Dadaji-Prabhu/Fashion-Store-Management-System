@@ -1,0 +1,53 @@
+{% extends 'catalogdemo/base.html' %}
+
+{% block title %}Order Successful{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width:650px;
+    margin:60px auto;
+    padding:30px;
+    border-radius:14px;
+    background:#ffffff;
+    box-shadow:0 8px 22px rgba(0,0,0,0.15);
+    text-align:center;
+">
+
+    <h1 style="color:green; margin-bottom:20px;">
+        🎉 Order Placed Successfully!
+    </h1>
+
+    <p style="font-size:18px; margin-bottom:25px;">
+        Thank you for shopping with us, <strong>{{ order.full_name }}</strong>.
+    </p>
+
+    <div style="
+        text-align:left;
+        margin:0 auto 25px;
+        max-width:400px;
+        background:#f7f7f7;
+        padding:15px;
+        border-radius:8px;
+    ">
+        <p><strong>Order ID:</strong> {{ order.id }}</p>
+        <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ order.total_amount }}</p>
+        <p><strong>Status:</strong> {{ order.status }}</p>
+    </div>
+
+    <a href="/" style="
+        display:inline-block;
+        padding:10px 20px;
+        background:#f4c430;
+        color:#000;
+        text-decoration:none;
+        border-radius:6px;
+        font-weight:bold;
+    ">
+        Continue Shopping
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'catalogdemo/base.html' %}
+
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+
+<h1 style="text-align:center; margin-bottom:30px;">Your Cart</h1>
+
+{% if cart %}
+    <div style="max-width:900px; margin:0 auto;">
+
+        {% for key, item in cart.items %}
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                padding:15px;
+                margin-bottom:15px;
+                border-radius:10px;
+                box-shadow:0 4px 10px rgba(0,0,0,0.1);
+                background:#fff;
+            ">
+
+                <!-- Product Info -->
+                <div>
+                    <h3 style="margin:0;">{{ item.name }}</h3>
+                    <p style="margin:5px 0;">Price: ₹{{ item.price }}</p>
+                    <p style="margin:5px 0;">
+                        Item Total: <strong>₹{{ item.total }}</strong>
+                    </p>
+                </div>
+
+                <!-- Quantity Controls -->
+                <div style="text-align:center;">
+                    <a href="{% url 'cart_decrease' key %}" style="font-size:20px; padding:0 10px;">−</a>
+                    <strong>{{ item.quantity }}</strong>
+                    <a href="{% url 'cart_increase' key %}" style="font-size:20px; padding:0 10px;">+</a>
+                </div>
+
+                <!-- Remove -->
+                <div>
+                    <a href="{% url 'cart_remove' key %}" style="color:red; font-weight:bold;">
+                        Remove
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+
+        <!-- Grand Total -->
+        <h2 style="text-align:right; margin-top:20px;">
+            Grand Total: ₹{{ total_price }}
+        </h2>
+
+        <!-- Checkout Section -->
+        <div style="text-align:right; margin-top:20px;">
+            {% if user.is_authenticated %}
+                <a href="{% url 'checkout' %}">
+                    <button style="
+                        padding:10px 20px;
+                        font-size:16px;
+                        font-weight:bold;
+                        background:#f4c430;
+                        border:none;
+                        border-radius:6px;
+                        cursor:pointer;
+                    ">
+                        Proceed to Checkout
+                    </button>
+                </a>
+            {% else %}
+                <p>
+                    <a href="{% url 'login' %}?next=/checkout/" style="font-weight:bold;">
+                        Login
+                    </a>
+                    to proceed to checkout
+                </p>
+            {% endif %}
+        </div>
+
+    </div>
+
+{% else %}
+    <p style="text-align:center;">Your cart is empty.</p>
+{% endif %}
+
+<div style="text-align:center; margin-top:30px;">
+    <a href="/" style="font-weight:bold;">← Continue Shopping</a>
+</div>
+
+{% endblock %}

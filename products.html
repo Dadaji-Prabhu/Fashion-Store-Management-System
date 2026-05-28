@@ -1,0 +1,49 @@
+{% extends 'catalogdemo/base.html' %}
+
+{% block title %}{{ subcategory.name }} Products{% endblock %}
+
+{% block content %}
+
+<h1 style="text-align:center;">
+    {{ subcategory.name }} Products
+</h1>
+
+<ul style="list-style:none; display:flex; justify-content:center; flex-wrap:wrap; padding:0;">
+    {% for product in products %}
+        <li style="margin:20px; text-align:center; width:250px;">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" width="250" style="border-radius:8px;">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+            <p><strong>₹{{ product.price }}</strong></p>
+
+            <p style="font-size:14px;">{{ product.description }}</p>
+
+            <!-- ✅ Rating display -->
+            <p>
+                Rating:
+                {% if product.avg_rating %}
+                    ⭐ {{ product.avg_rating|floatformat:1 }}/5
+                {% else %}
+                    No ratings yet
+                {% endif %}
+            </p>
+
+            <!-- ✅ Buttons -->
+            <a href="{% url 'product_detail' product.id %}">
+                <button>View</button>
+            </a>
+
+            <a href="{% url 'cart_add' product.id %}">
+                <button>Add to Cart</button>
+            </a>
+
+        </li>
+    {% empty %}
+        <p>No products available.</p>
+    {% endfor %}
+</ul>
+
+{% endblock %}

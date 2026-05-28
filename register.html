@@ -1,0 +1,76 @@
+{% extends 'catalogdemo/base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width:450px;
+    margin:60px auto;
+    padding:30px;
+    border-radius:12px;
+    background:#ffffff;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+">
+
+    <h2 style="
+        text-align:center;
+        margin-bottom:25px;
+        color:#222;
+        letter-spacing:1px;
+    ">
+        Create Account
+    </h2>
+
+    {% if form.errors %}
+    <div style="color:red; margin-bottom:15px;">
+        {{ form.errors }}
+    </div>
+{% endif %}
+
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div style="margin-bottom:12px;">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+        </div>
+
+        <div style="margin-bottom:12px;">
+            {{ form.password1.label_tag }}
+            {{ form.password1 }}
+        </div>
+
+        <div style="margin-bottom:20px;">
+            {{ form.password2.label_tag }}
+            {{ form.password2 }}
+        </div>
+
+        <button type="submit" style="
+            width:100%;
+            padding:10px;
+            background:#f4c430;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+
+        ">
+            Register
+        </button>
+
+
+    </form>
+
+    <p style="text-align:center; margin-top:15px;">
+        Already have an account?
+        <a href="{% url 'login' %}" style="font-weight:bold;">
+            Login
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

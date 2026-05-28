@@ -1,0 +1,73 @@
+{% extends 'catalogdemo/base.html' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width:700px;
+    margin:50px auto;
+    padding:30px;
+    border-radius:12px;
+    background:#ffffff;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+">
+
+    <h1 style="text-align:center; margin-bottom:25px;">
+        Checkout
+    </h1>
+
+    <!-- Order Summary -->
+    <div style="
+        margin-bottom:25px;
+        padding:15px;
+        background:#f7f7f7;
+        border-radius:8px;
+        text-align:center;
+    ">
+        <h3 style="margin:0;">
+            Total Amount: <strong>₹{{ total_price }}</strong>
+        </h3>
+    </div>
+
+    <!-- Checkout Form -->
+    <form method="post">
+        {% csrf_token %}
+
+        <div style="margin-bottom:15px;">
+            {{ form.full_name.label_tag }}
+            {{ form.full_name }}
+        </div>
+
+        <div style="margin-bottom:15px;">
+            {{ form.address.label_tag }}
+            {{ form.address }}
+        </div>
+
+        <div style="margin-bottom:15px;">
+            {{ form.phone.label_tag }}
+            {{ form.phone }}
+        </div>
+
+        <div style="margin-bottom:20px;">
+            {{ form.payment_method.label_tag }}
+            {{ form.payment_method }}
+        </div>
+
+        <button type="submit" style="
+            width:100%;
+            padding:12px;
+            background:#f4c430;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+        ">
+            Place Order
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}
